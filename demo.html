@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Before Send · A nine-second rehearsal</title>
+    <style>
+      :root {
+        --paper: #f6f5ef;
+        --ink: #112f35;
+        --green: #146750;
+        --border: #d6ddd5;
+        --muted: #4e6365;
+        --rust: #a43622;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 24px clamp(15px, 4vw, 40px) 50px;
+      }
+      header,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header {
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -1px;
+      }
+      small,
+      .meta,
+      .time,
+      code {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.03em;
+      }
+      small,
+      .meta,
+      footer {
+        color: var(--muted);
+      }
+      h1 {
+        margin: 30px 0 10px;
+        font:
+          500 clamp(35px, 5vw, 57px) / 1.04 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+      }
+      p {
+        margin: 0 0 18px;
+        max-width: 75ch;
+      }
+      h2 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -0.4px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 18px;
+        margin: 26px 0 14px;
+      }
+      section,
+      details {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding: clamp(14px, 2.5vw, 26px);
+        min-width: 0;
+      }
+      .grid section:first-child {
+        background: #122f36;
+        color: white;
+        border: none;
+      }
+      button,
+      select {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 1px solid #9aacac;
+        border-radius: 8px;
+        padding: 5px 11px;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid #df8108;
+        outline-offset: 3px;
+      }
+      .time {
+        font-size: 22px;
+        color: #b6f5c2;
+      }
+      input[type='range'] {
+        accent-color: #b6f5c2;
+        width: 100%;
+        margin: 22px 0 13px;
+        cursor: pointer;
+      }
+      nav {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 13px;
+      }
+      nav button {
+        display: flex;
+        gap: 15px;
+        align-items: baseline;
+        color: #acc5c9;
+        width: 100%;
+        padding: 8px 10px;
+        border-color: transparent;
+        text-align: left;
+        font-size: 14px;
+      }
+      nav button[aria-pressed='true'] {
+        background: #e3f6ba;
+        color: #122f36;
+        font-weight: 700;
+      }
+      nav button:hover {
+        border-color: #abc6be;
+      }
+      nav span {
+        font:
+          14px ui-monospace,
+          monospace;
+        flex-shrink: 0;
+      }
+      label {
+        display: block;
+        border-top: 1px solid #39565e;
+        padding-top: 13px;
+        font-size: 14px;
+      }
+      input[type='checkbox'] {
+        accent-color: #df8051;
+        width: 17px;
+        height: 17px;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      #score {
+        font-weight: 700;
+        color: var(--green);
+        font-size: 18px;
+      }
+      #score.blocked {
+        color: var(--rust);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 14px 0 16px;
+        text-align: left;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 10px 0;
+        border-bottom: 1px solid #e3e7e6;
+      }
+      td:last-child,
+      th:last-child {
+        text-align: right;
+      }
+      thead th {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td b {
+        border-radius: 5px;
+        color: var(--rust);
+        background: #fff0e9;
+        padding: 4px 7px;
+        font-size: 13px;
+      }
+      .ready {
+        color: var(--green);
+        background: #e5f5e9;
+      }
+      #why {
+        font-size: 15px;
+        margin-bottom: 0;
+      }
+      details {
+        padding: 16px 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details p {
+        margin: 15px 0;
+      }
+      code {
+        font-weight: 400;
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        font-size: 13px;
+        margin-top: 18px;
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        nav button {
+          font-size: 13px;
+        }
+        h1 {
+          margin-top: 23px;
+        }
+        body {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>↗ &nbsp; Before Send</b><span class="meta">KNOLO / 09 SEC</span
+        ><button id="lang">Español</button>
+      </header>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <div class="grid">
+        <section>
+          <div class="row">
+            <h2 id="timeline"></h2>
+            <output id="sec" class="time"></output>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="9"
+            step="1"
+            value="9"
+            id="clock"
+            aria-labelledby="timeline"
+          />
+          <nav id="events" aria-labelledby="timeline"></nav>
+          <label
+            ><input type="checkbox" id="drop" /><span id="droptext"></span
+          ></label>
+        </section>
+        <section aria-live="polite">
+          <div class="row">
+            <h2 id="queue"></h2>
+            <span id="score"></span>
+          </div>
+          <table>
+            <thead id="head"></thead>
+            <tbody id="body"></tbody>
+          </table>
+          <p id="why"></p>
+        </section>
+      </div>
+      <details>
+        <summary id="summary"></summary>
+        <p id="limits"></p>
+        <code id="pin"></code>
+        <div id="sources"></div>
+      </details>
+      <footer><span id="foot"></span><span>Apache-2.0 · 1.0.0</span></footer>
+    </main>
+    <script>
+      // Pure rehearsal. No outbound adapter, clock, network or database.
+function requireTrue(ok, reason) {
+  if (!ok) throw new Error(reason);
+}
+const label = (s) => typeof s === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(s);
+const natural = (n) => Number.isSafeInteger(n) && n >= 0;
+
+function replay(
+  cards,
+  at = cards?.barrier?.attempt,
+  delivered = cards?.inbox?.events
+) {
+  try {
+    const { rules, queue, barrier } = cards;
+    requireTrue(
+      natural(at) && at <= barrier.attempt,
+      'outside the recorded interval'
+    );
+    requireTrue(
+      rules.channel === 'sms' && rules.scope.join('/') === 'shop/destination',
+      'unsupported policy'
+    );
+    let head = -1,
+      previous = -1;
+    const seconds = [];
+    for (const [second, seq] of barrier.marks) {
+      requireTrue(
+        natural(second) && second > previous && seq === seconds.length,
+        'invalid checkpoint'
+      );
+      previous = second;
+      if (second <= at) head = seq;
+      seconds.push(second);
+    }
+    requireTrue(
+      head >= 0 && previous === barrier.attempt,
+      'missing checkpoint'
+    );
+
+    const byId = new Map();
+    for (const row of queue.rows) {
+      const [id, shop, destination, grant] = row;
+      requireTrue(
+        row.length === 4 &&
+          [id, shop, destination].every(label) &&
+          !byId.has(id),
+        'invalid quote'
+      );
+      byId.set(id, {
+        id,
+        shop,
+        destination,
+        grant,
+        stopped: false,
+        paused: false,
+        terminal: false,
+      });
+    }
+    const bySequence = new Map();
+    for (const row of delivered) {
+      const [seq, second] = row;
+      requireTrue(
+        Array.isArray(row) &&
+          row.length === 6 &&
+          natural(seq) &&
+          seq > 0 &&
+          natural(second),
+        'malformed row'
+      );
+      if (second > at) continue;
+      requireTrue(
+        seq <= head && second === seconds[seq],
+        'row/checkpoint mismatch'
+      );
+      const prior = bySequence.get(seq);
+      requireTrue(
+        !prior || JSON.stringify(prior) === JSON.stringify(row),
+        'sequence conflict'
+      );
+      bySequence.set(seq, row);
+    }
+    const seen = new Map();
+    for (let i = 1; i <= head; i++) {
+      const row = bySequence.get(i);
+      requireTrue(row, 'missing sequence ' + i);
+      const [, , eventId, quote, kind, value] = row,
+        q = byId.get(quote);
+      requireTrue(label(eventId) && q, 'unknown event or quote');
+      const payload = JSON.stringify(row.slice(3));
+      if (seen.has(eventId)) {
+        requireTrue(seen.get(eventId) === payload, 'event id conflict');
+        continue;
+      }
+      seen.set(eventId, payload);
+      if (kind === 'inbound' || kind === 'reply') {
+        requireTrue(typeof value === 'string' && value.trim(), 'empty inbound');
+        if (rules.stop.includes(value.trim().toUpperCase())) {
+          for (const other of byId.values()) {
+            if (other.shop === q.shop && other.destination === q.destination)
+              other.stopped = true;
+          }
+        } else if (kind === 'reply') q.paused = true;
+        else throw new Error('unknown inbound intent');
+      } else if (kind === 'status' && rules.terminal.includes(value))
+        q.terminal = true;
+      else if (kind !== 'priorGrant' || value !== true)
+        throw new Error('unhandled event');
+    }
+    const quotes = Array.from(byId.values(), (q) => ({
+      id: q.id,
+      shop: q.shop,
+      destination: q.destination,
+      status: q.stopped
+        ? 'opt-out'
+        : q.terminal
+          ? 'closed'
+          : q.paused
+            ? 'reply'
+            : q.grant === true
+              ? 'ready'
+              : 'no grant',
+    }));
+    return {
+      at,
+      head,
+      unique: seen.size,
+      quotes,
+      ready: quotes.filter((q) => q.status === 'ready').map((q) => q.id),
+    };
+  } catch (error) {
+    return { at, hold: error.message, quotes: [], ready: [] };
+  }
+}
+
+      const evidence = {"cards":{"rules":{"stop":["BAJA","STOP"],"terminal":["booked","accepted"],"scope":["shop","destination"],"channel":"sms"},"queue":{"rows":[["A","North","R7",true],["B","North","R7",true],["C","North","R8",true],["D","North","R9",true],["E","South","R7",true]]},"inbox":{"events":[[1,2,"r1","C","reply","Can we move the visit?"],[2,5,"r2","A","inbound"," baja "],[3,7,"r3","D","status","booked"],[4,8,"r4","B","priorGrant",true],[5,9,"r2","A","inbound"," baja "]]},"barrier":{"marks":[[0,0],[2,1],[5,2],[7,3],[8,4],[9,5]],"attempt":9}},"pin":{"sha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777"},"report":{"rules":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_b627f584eb4943e7958d805e","byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d619a1857af0bd324bf32f27b3ce2d922bd165c84cc4e7d08fde1705876c0388","pack":{"byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777"}}},"queue":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_b903b9ee9f74479c9950664d","byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-88a5d7fc26451cab64b7dd800e7bec38036cb7fc1aabf5e330ec7765876718c4","pack":{"byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777"}}},"inbox":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_10df2b40152b4abdb8b4867f","byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-6e07418952ce4d57a4ebbf1f3ed2e80cc6fbc7afd3d2c527a84bd01a8b362957","pack":{"byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777"}}},"barrier":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_2e70d8d05f4c481e84f033ab","byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-bb6147aabb729851e2db3a6cdb472e805277b1deeff60789f1ffbed7acced080","pack":{"byteSha256":"c4476f15d011d948bd1fbd91a1fc37e49b91a7573cd317d207448ca9366c2a94","stateRoot":"sha256-8126cdb93ff4cec514b5e316b437b36822cc62775b5638bb3a02bb9d1d20b777"}}}}};
+      const el = (id) => document.getElementById(id);
+      const text = (id, value) => (el(id).textContent = value);
+      let es = false;
+      const t = (a, b) => (es ? b : a);
+      function tag(name, value) {
+        const node = document.createElement(name);
+        if (value != null) node.textContent = value;
+        return node;
+      }
+      function draw() {
+        document.documentElement.lang = es ? 'es' : 'en';
+        text('lang', t('Español', 'English'));
+        text(
+          'title',
+          t('One word stops two reminders.', 'Una palabra cancela dos avisos.')
+        );
+        text(
+          'intro',
+          t(
+            'Five quotes are ready at 0 seconds. A customer texts “BAJA” five seconds later. Move through the queue and decide what is still eligible at handoff.',
+            'Hay cinco avisos listos. Una persona escribe «BAJA» cinco segundos después. Avanza en el tiempo y revisa cuáles siguen habilitados al salir.'
+          )
+        );
+        text('timeline', t('Incoming events', 'Eventos recibidos'));
+        text(
+          'droptext',
+          t(
+            'Hide event 2 and keep the checkpoint',
+            'Ocultar el evento 2 y conservar el control'
+          )
+        );
+        text('queue', t('Quote reminders', 'Recordatorios'));
+        text(
+          'summary',
+          t(
+            'What do the four receipts establish?',
+            '¿Qué prueban los cuatro comprobantes?'
+          )
+        );
+        text(
+          'limits',
+          t(
+            'At build time, the Knolo CLI verified the queries against the pinned image. This page replays the resulting fixtures offline. A valid receipt establishes integrity, not permission to send or completeness of a live inbox. Use npm run verify to check the files independently.',
+            'Al generar esta página, Knolo verificó las consultas con la imagen fijada. La página reproduce los ejemplos sin conexión. La integridad del comprobante no garantiza permiso de envío ni que el buzón esté al día. Usa npm run verify para comprobar los archivos.'
+          )
+        );
+        text(
+          'foot',
+          t(
+            'Fictional shop policy. No personal data or SMS delivery.',
+            'Política ficticia. Sin datos personales ni envíos de SMS.'
+          )
+        );
+        text(
+          'pin',
+          'SHA-256 ' + evidence.pin.sha256 + '\n' + evidence.pin.stateRoot
+        );
+        el('sources').replaceChildren();
+        for (const [key, entry] of Object.entries(evidence.report)) {
+          el('sources').append(
+            tag('strong', key),
+            tag(
+              'code',
+              entry.verify.receiptId + ' · ' + entry.cite.bundleSha256
+            )
+          );
+        }
+        const cards = evidence.cards,
+          at = Number(el('clock').value);
+        const rows = cards.inbox.events.filter(
+          (e) => !(el('drop').checked && e[0] === 2)
+        );
+        const result = replay(cards, at, rows);
+        text('sec', '+' + at + ' s');
+        const labels = es
+          ? [
+              'Cinco avisos en cola',
+              'C recibe una respuesta',
+              'A recibe «BAJA»',
+              'D ya tiene reserva',
+              'Llega un permiso antiguo de B',
+              'Se repite el evento 2',
+            ]
+          : [
+              'Five reminders queued',
+              'C gets a reply',
+              'A receives “BAJA”',
+              'D is booked',
+              'An older grant arrives for B',
+              'Event 2 is redelivered',
+            ];
+        const active = cards.barrier.marks.filter((m) => m[0] <= at).at(-1)[1];
+        const nav = el('events');
+        if (!nav.children.length) {
+          for (const [time] of cards.barrier.marks) {
+            const btn = tag('button');
+            btn.onclick = () => {
+              el('clock').value = time;
+              draw();
+            };
+            nav.append(btn);
+          }
+        }
+        for (const [time, i] of cards.barrier.marks) {
+          const btn = nav.children[i];
+          btn.setAttribute('aria-pressed', String(i === active));
+          btn.replaceChildren(
+            tag('span', '+' + time + 's'),
+            tag(
+              'span',
+              i === 2 && el('drop').checked
+                ? t('Missing event 2', 'Falta el evento 2')
+                : labels[i]
+            )
+          );
+        }
+        text(
+          'score',
+          result.hold
+            ? t('Hold all', 'Retener todo')
+            : result.ready.length + t(' of 5 ready', ' de 5 listos')
+        );
+        el('score').className = result.hold ? 'blocked' : '';
+        const header = tag('tr');
+        for (const s of es
+          ? ['ID', 'Tienda', 'Destino', 'Estado']
+          : ['ID', 'Shop', 'Route', 'Decision'])
+          header.append(tag('th', s));
+        el('head').replaceChildren(header);
+        el('body').replaceChildren();
+        const status = es
+          ? {
+              ready: 'Listo',
+              closed: 'Reserva',
+              reply: 'Pausa',
+              'opt-out': 'Baja',
+              hold: 'Retener',
+            }
+          : {
+              ready: 'Ready',
+              closed: 'Booked',
+              reply: 'Paused',
+              'opt-out': 'Opted out',
+              hold: 'Hold',
+            };
+        for (const [id, shop, dest] of cards.queue.rows) {
+          const s = result.quotes.find((q) => q.id === id)?.status ?? 'hold',
+            tr = tag('tr'),
+            td = tag('td'),
+            b = tag('b', status[s]);
+          b.className = s;
+          td.append(b);
+          tr.append(
+            tag('th', id),
+            tag('td', es ? (shop === 'North' ? 'Norte' : 'Sur') : shop),
+            tag('td', dest),
+            td
+          );
+          el('body').append(tr);
+        }
+        const msg = result.hold
+          ? t(
+              'Sequence 2 is missing. Even a later copy cannot fill that position in the journal. Recover the original before handoff.',
+              'Falta la secuencia 2. Una copia posterior no ocupa esa posición en el diario. Recupera el original antes de enviar.'
+            )
+          : at < 2
+            ? t(
+                'This snapshot is accurate now. At second 9 it would be stale.',
+                'Este registro está al día. En el segundo 9 ya estaría desactualizado.'
+              )
+            : at < 5
+              ? t(
+                  'C asked to reschedule. Pause that quote for review.',
+                  'C pidió cambiar la fecha. Pausa esa cotización para revisarla.'
+                )
+              : t(
+                  'A and B share the North shop and R7. The opt-out covers both. South has its own permission for R7 in this example.',
+                  'A y B comparten la tienda Norte y el destino R7. La baja afecta a ambos. En este ejemplo, Sur tiene su propio permiso para R7.'
+                ) +
+                (at >= 8
+                  ? t(
+                      ' The older grant does not reopen B.',
+                      ' El permiso antiguo no reactiva B.'
+                    )
+                  : '');
+        text('why', msg);
+      }
+      el('lang').onclick = () => {
+        es = !es;
+        draw();
+      };
+      el('clock').oninput = draw;
+      el('drop').onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Before Send · A nine-second rehearsal</title>
+    <style>
+      :root {
+        --paper: #f6f5ef;
+        --ink: #112f35;
+        --green: #146750;
+        --border: #d6ddd5;
+        --muted: #4e6365;
+        --rust: #a43622;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 24px clamp(15px, 4vw, 40px) 50px;
+      }
+      header,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header {
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -1px;
+      }
+      small,
+      .meta,
+      .time,
+      code {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.03em;
+      }
+      small,
+      .meta,
+      footer {
+        color: var(--muted);
+      }
+      h1 {
+        margin: 30px 0 10px;
+        font:
+          500 clamp(35px, 5vw, 57px) / 1.04 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+      }
+      p {
+        margin: 0 0 18px;
+        max-width: 75ch;
+      }
+      h2 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: -0.4px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 18px;
+        margin: 26px 0 14px;
+      }
+      section,
+      details {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding: clamp(14px, 2.5vw, 26px);
+        min-width: 0;
+      }
+      .grid section:first-child {
+        background: #122f36;
+        color: white;
+        border: none;
+      }
+      button,
+      select {
+        color: inherit;
+        font: inherit;
+        background: transparent;
+        border: 1px solid #9aacac;
+        border-radius: 8px;
+        padding: 5px 11px;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid #df8108;
+        outline-offset: 3px;
+      }
+      .time {
+        font-size: 22px;
+        color: #b6f5c2;
+      }
+      input[type='range'] {
+        accent-color: #b6f5c2;
+        width: 100%;
+        margin: 22px 0 13px;
+        cursor: pointer;
+      }
+      nav {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 13px;
+      }
+      nav button {
+        display: flex;
+        gap: 15px;
+        align-items: baseline;
+        color: #acc5c9;
+        width: 100%;
+        padding: 8px 10px;
+        border-color: transparent;
+        text-align: left;
+        font-size: 14px;
+      }
+      nav button[aria-pressed='true'] {
+        background: #e3f6ba;
+        color: #122f36;
+        font-weight: 700;
+      }
+      nav button:hover {
+        border-color: #abc6be;
+      }
+      nav span {
+        font:
+          14px ui-monospace,
+          monospace;
+        flex-shrink: 0;
+      }
+      label {
+        display: block;
+        border-top: 1px solid #39565e;
+        padding-top: 13px;
+        font-size: 14px;
+      }
+      input[type='checkbox'] {
+        accent-color: #df8051;
+        width: 17px;
+        height: 17px;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      #score {
+        font-weight: 700;
+        color: var(--green);
+        font-size: 18px;
+      }
+      #score.blocked {
+        color: var(--rust);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 14px 0 16px;
+        text-align: left;
+        font-size: 15px;
+      }
+      th,
+      td {
+        padding: 10px 0;
+        border-bottom: 1px solid #e3e7e6;
+      }
+      td:last-child,
+      th:last-child {
+        text-align: right;
+      }
+      thead th {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td b {
+        border-radius: 5px;
+        color: var(--rust);
+        background: #fff0e9;
+        padding: 4px 7px;
+        font-size: 13px;
+      }
+      .ready {
+        color: var(--green);
+        background: #e5f5e9;
+      }
+      #why {
+        font-size: 15px;
+        margin-bottom: 0;
+      }
+      details {
+        padding: 16px 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details p {
+        margin: 15px 0;
+      }
+      code {
+        font-weight: 400;
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        font-size: 13px;
+        margin-top: 18px;
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        nav button {
+          font-size: 13px;
+        }
+        h1 {
+          margin-top: 23px;
+        }
+        body {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>↗ &nbsp; Before Send</b><span class="meta">KNOLO / 09 SEC</span
+        ><button id="lang">Español</button>
+      </header>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <div class="grid">
+        <section>
+          <div class="row">
+            <h2 id="timeline"></h2>
+            <output id="sec" class="time"></output>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="9"
+            step="1"
+            value="9"
+            id="clock"
+            aria-labelledby="timeline"
+          />
+          <nav id="events" aria-labelledby="timeline"></nav>
+          <label
+            ><input type="checkbox" id="drop" /><span id="droptext"></span
+          ></label>
+        </section>
+        <section aria-live="polite">
+          <div class="row">
+            <h2 id="queue"></h2>
+            <span id="score"></span>
+          </div>
+          <table>
+            <thead id="head"></thead>
+            <tbody id="body"></tbody>
+          </table>
+          <p id="why"></p>
+        </section>
+      </div>
+      <details>
+        <summary id="summary"></summary>
+        <p id="limits"></p>
+        <code id="pin"></code>
+        <div id="sources"></div>
+      </details>
+      <footer><span id="foot"></span><span>Apache-2.0 · 1.0.0</span></footer>
+    </main>
+    <script>
+      /*ENGINE*/
+      const evidence = __PACK_DATA__;
+      const el = (id) => document.getElementById(id);
+      const text = (id, value) => (el(id).textContent = value);
+      let es = false;
+      const t = (a, b) => (es ? b : a);
+      function tag(name, value) {
+        const node = document.createElement(name);
+        if (value != null) node.textContent = value;
+        return node;
+      }
+      function draw() {
+        document.documentElement.lang = es ? 'es' : 'en';
+        text('lang', t('Español', 'English'));
+        text(
+          'title',
+          t('One word stops two reminders.', 'Una palabra cancela dos avisos.')
+        );
+        text(
+          'intro',
+          t(
+            'Five quotes are ready at 0 seconds. A customer texts “BAJA” five seconds later. Move through the queue and decide what is still eligible at handoff.',
+            'Hay cinco avisos listos. Una persona escribe «BAJA» cinco segundos después. Avanza en el tiempo y revisa cuáles siguen habilitados al salir.'
+          )
+        );
+        text('timeline', t('Incoming events', 'Eventos recibidos'));
+        text(
+          'droptext',
+          t(
+            'Hide event 2 and keep the checkpoint',
+            'Ocultar el evento 2 y conservar el control'
+          )
+        );
+        text('queue', t('Quote reminders', 'Recordatorios'));
+        text(
+          'summary',
+          t(
+            'What do the four receipts establish?',
+            '¿Qué prueban los cuatro comprobantes?'
+          )
+        );
+        text(
+          'limits',
+          t(
+            'At build time, the Knolo CLI verified the queries against the pinned image. This page replays the resulting fixtures offline. A valid receipt establishes integrity, not permission to send or completeness of a live inbox. Use npm run verify to check the files independently.',
+            'Al generar esta página, Knolo verificó las consultas con la imagen fijada. La página reproduce los ejemplos sin conexión. La integridad del comprobante no garantiza permiso de envío ni que el buzón esté al día. Usa npm run verify para comprobar los archivos.'
+          )
+        );
+        text(
+          'foot',
+          t(
+            'Fictional shop policy. No personal data or SMS delivery.',
+            'Política ficticia. Sin datos personales ni envíos de SMS.'
+          )
+        );
+        text(
+          'pin',
+          'SHA-256 ' + evidence.pin.sha256 + '\n' + evidence.pin.stateRoot
+        );
+        el('sources').replaceChildren();
+        for (const [key, entry] of Object.entries(evidence.report)) {
+          el('sources').append(
+            tag('strong', key),
+            tag(
+              'code',
+              entry.verify.receiptId + ' · ' + entry.cite.bundleSha256
+            )
+          );
+        }
+        const cards = evidence.cards,
+          at = Number(el('clock').value);
+        const rows = cards.inbox.events.filter(
+          (e) => !(el('drop').checked && e[0] === 2)
+        );
+        const result = replay(cards, at, rows);
+        text('sec', '+' + at + ' s');
+        const labels = es
+          ? [
+              'Cinco avisos en cola',
+              'C recibe una respuesta',
+              'A recibe «BAJA»',
+              'D ya tiene reserva',
+              'Llega un permiso antiguo de B',
+              'Se repite el evento 2',
+            ]
+          : [
+              'Five reminders queued',
+              'C gets a reply',
+              'A receives “BAJA”',
+              'D is booked',
+              'An older grant arrives for B',
+              'Event 2 is redelivered',
+            ];
+        const active = cards.barrier.marks.filter((m) => m[0] <= at).at(-1)[1];
+        const nav = el('events');
+        if (!nav.children.length) {
+          for (const [time] of cards.barrier.marks) {
+            const btn = tag('button');
+            btn.onclick = () => {
+              el('clock').value = time;
+              draw();
+            };
+            nav.append(btn);
+          }
+        }
+        for (const [time, i] of cards.barrier.marks) {
+          const btn = nav.children[i];
+          btn.setAttribute('aria-pressed', String(i === active));
+          btn.replaceChildren(
+            tag('span', '+' + time + 's'),
+            tag(
+              'span',
+              i === 2 && el('drop').checked
+                ? t('Missing event 2', 'Falta el evento 2')
+                : labels[i]
+            )
+          );
+        }
+        text(
+          'score',
+          result.hold
+            ? t('Hold all', 'Retener todo')
+            : result.ready.length + t(' of 5 ready', ' de 5 listos')
+        );
+        el('score').className = result.hold ? 'blocked' : '';
+        const header = tag('tr');
+        for (const s of es
+          ? ['ID', 'Tienda', 'Destino', 'Estado']
+          : ['ID', 'Shop', 'Route', 'Decision'])
+          header.append(tag('th', s));
+        el('head').replaceChildren(header);
+        el('body').replaceChildren();
+        const status = es
+          ? {
+              ready: 'Listo',
+              closed: 'Reserva',
+              reply: 'Pausa',
+              'opt-out': 'Baja',
+              hold: 'Retener',
+            }
+          : {
+              ready: 'Ready',
+              closed: 'Booked',
+              reply: 'Paused',
+              'opt-out': 'Opted out',
+              hold: 'Hold',
+            };
+        for (const [id, shop, dest] of cards.queue.rows) {
+          const s = result.quotes.find((q) => q.id === id)?.status ?? 'hold',
+            tr = tag('tr'),
+            td = tag('td'),
+            b = tag('b', status[s]);
+          b.className = s;
+          td.append(b);
+          tr.append(
+            tag('th', id),
+            tag('td', es ? (shop === 'North' ? 'Norte' : 'Sur') : shop),
+            tag('td', dest),
+            td
+          );
+          el('body').append(tr);
+        }
+        const msg = result.hold
+          ? t(
+              'Sequence 2 is missing. Even a later copy cannot fill that position in the journal. Recover the original before handoff.',
+              'Falta la secuencia 2. Una copia posterior no ocupa esa posición en el diario. Recupera el original antes de enviar.'
+            )
+          : at < 2
+            ? t(
+                'This snapshot is accurate now. At second 9 it would be stale.',
+                'Este registro está al día. En el segundo 9 ya estaría desactualizado.'
+              )
+            : at < 5
+              ? t(
+                  'C asked to reschedule. Pause that quote for review.',
+                  'C pidió cambiar la fecha. Pausa esa cotización para revisarla.'
+                )
+              : t(
+                  'A and B share the North shop and R7. The opt-out covers both. South has its own permission for R7 in this example.',
+                  'A y B comparten la tienda Norte y el destino R7. La baja afecta a ambos. En este ejemplo, Sur tiene su propio permiso para R7.'
+                ) +
+                (at >= 8
+                  ? t(
+                      ' The older grant does not reopen B.',
+                      ' El permiso antiguo no reactiva B.'
+                    )
+                  : '');
+        text('why', msg);
+      }
+      el('lang').onclick = () => {
+        es = !es;
+        draw();
+      };
+      el('clock').oninput = draw;
+      el('drop').onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>
